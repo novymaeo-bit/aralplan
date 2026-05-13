@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<div class="glass p-4"><h2 class="fw-bold">History</h2><p class="text-soft">Your generated lesson outputs.</p>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Date</th><th>Type</th><th>Subject</th><th>Topic</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{r.created_at[:19].replace('T',' ')}}</td><td>{{r.output_type}}</td><td>{{r.subject}}</td><td>{{r.topic}}</td><td><a class="btn btn-sm btn-gold" href="{{url_for('history_detail',hid=r.id)}}">Open</a></td></tr>{% else %}<tr><td colspan="5" class="text-center text-soft">No history yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

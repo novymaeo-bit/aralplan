@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}
+<div class="glass p-3 p-md-4 mb-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
+  <div><h2 class="fw-bold mb-0">Generated Output</h2><div class="text-soft">Ready to copy, print, or revise.</div></div>
+  <div class="d-flex gap-2"><button onclick="copyAnswer()" class="btn btn-gold"><i class="bi bi-copy me-1"></i>Copy</button><button onclick="window.print()" class="btn btn-outline-soft"><i class="bi bi-printer me-1"></i>Print</button></div>
+</div>
+<div id="answerText" class="answer-box">{{ answer }}</div>
+{% endblock %}

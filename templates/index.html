@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block content %}
+<section class="row align-items-center g-4 py-4">
+  <div class="col-lg-6">
+    <div class="glass p-4 p-lg-5">
+      <span class="badge rounded-pill text-bg-warning mb-3">AI 4A's Lesson Plan Assistant</span>
+      <h1 class="display-4 fw-black mb-3">Create teacher-ready <span class="gold">4A's lesson plans</span>.</h1>
+      <p class="lead text-soft">Generate Lesson Plan, Activity, Analysis, Abstraction, Application, and Assessment based on uploaded learning sources and sample templates.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a href="{{ url_for('login') }}" class="btn btn-gold"><i class="bi bi-box-arrow-in-right me-2"></i>Login</a>
+        <a href="{{ url_for('register') }}" class="btn btn-outline-soft"><i class="bi bi-person-plus me-2"></i>Create Account</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-6 text-center"><img src="{{ url_for('static', filename='img/logo.png') }}" class="hero-logo" alt="araLPlan Teachers logo"></div>
+</section>
+<div class="row g-3 mt-2">
+  {% for title,icon in [('Lesson Plan','journal-richtext'),('Activity','joystick'),('Analysis','question-circle'),('Abstraction','book'),('Application','clipboard-check'),('Assessment','patch-check')] %}
+  <div class="col-6 col-lg-2"><div class="glass p-3 text-center h-100 card-option"><i class="bi bi-{{icon}} fs-2 gold"></i><div class="fw-bold mt-2">{{title}}</div></div></div>
+  {% endfor %}
+</div>
+{% endblock %}
